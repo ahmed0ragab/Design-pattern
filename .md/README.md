@@ -57,3 +57,134 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@startuml
+
+title Command Pattern for Document Management System
+
+' ========================
+' Interfaces & Abstracts
+' ========================
+
+interface Command {
+    + execute() : void
+    + undo() : void
+    + canUndo() : bool
+}
+
+abstract class AbstractCommand implements Command {
+    # DocumentManager receiver
+    # backupState : Map
+    + execute() : void
+    + undo() : void
+    + canUndo() : bool
+    ..Protected Methods..
+    # backup() : void
+    # restore() : void
+}
+
+' ========================
+' Concrete Commands
+' ========================
+
+class CreateDocumentCommand {
+    - title : String
+    - content : String
+    - author : String
+    + execute() : void
+    + undo() : void
+}
+
+class UpdateDocumentCommand {
+    - documentId : int
+    - newContent : String
+    - newMetadata : Map
+    + execute() : void
+    + undo() : void
+}
+
+class PublishDocumentCommand {
+    - documentId : int
+    + execute() : void
+    + undo() : void
+}
+
+class ArchiveDocumentCommand {
+    - documentId : int
+    + execute() : void
+    + undo() : void
+}
+
+class DeleteDocumentCommand {
+    - documentId : int
+    - permanent : bool
+    + execute() : void
+    + undo() : void
+}
+
+' ========================
+' Invoker
+' ========================
+
+class CommandInvoker {
+    - historyStack : Stack<Command>
+    - redoStack : Stack<Command>
+    + executeCommand(cmd : Command) : void
+    + undo() : void
+    + redo() : void
+    + clearHistory() : void
+}
+
+' ========================
+' Receiver
+' ========================
+
+class DocumentManager {
+    + createDocument(title, content, author) : Document
+    + updateDocument(id, data) : Document
+    + publishDocument(id) : Document
+    + archiveDocument(id) : Document
+    + deleteDocument(id, permanent:bool) : Document
+}
+
+' =======================
+' Relationships
+' =======================
+
+AbstractCommand --> DocumentManager : receiver
+CreateDocumentCommand --|> AbstractCommand
+UpdateDocumentCommand --|> AbstractCommand
+PublishDocumentCommand --|> AbstractCommand
+ArchiveDocumentCommand --|> AbstractCommand
+DeleteDocumentCommand --|> AbstractCommand
+
+CommandInvoker --> Command : uses
+
+@enduml
