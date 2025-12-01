@@ -15,7 +15,7 @@ class PayPalPayment implements Payment {
 
 class StripePayment implements Payment {
     public function processPayment(float $amount): void {
-        echo "Processing Stripe payment of $$amount\n";
+        echo "Proces sing Stripe payment of $$amount\n";
     }
     public function getPaymentType(): string { return "Stripe"; }
 }

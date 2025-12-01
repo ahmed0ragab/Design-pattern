@@ -9,5 +9,5 @@ use Illuminate\Support\Facades\Route;
 
 
 
-Route::get('/pay/create',[PaymentController::class , 'createPaymentForm']);
-// Route::get('/pay',[PaymentController::class , 'pay']);
+// Route::get('/pay/create',[PaymentController::class , 'createPaymentForm']);
+// // Route::get('/pay',[PaymentController::class , 'pay']);

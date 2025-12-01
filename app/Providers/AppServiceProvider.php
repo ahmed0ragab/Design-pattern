@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Commands\CommandInvoker;
+use App\Services\DocumentManager;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +12,7 @@ class AppServiceProvider extends ServiceProvider
      * Register any application services.
      */
 public function register(): void {
-    // $this->app->scoped(CommandInvoker::class, fn() => new CommandInvoker());
+    $this->app->singleton(DocumentManager::class, fn () => new DocumentManager());
 }
 
     /**
