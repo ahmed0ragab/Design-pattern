@@ -4,41 +4,26 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\CommandPattern\CommandInvoker;
-use App\Services\DocumentManager;
 use App\CommandPattern\Commands\CreateDocumentCommand;
-use App\CommandPattern\Commands\UpdateDocumentCommand;
-use App\CommandPattern\Commands\PublishDocumentCommand;
+use App\Services\DocumentManager;
 
 class DocumentController extends Controller
 {
-    public function store(Request $req, CommandInvoker $invoker, DocumentManager $manager)
+    public function store(Request $request, CommandInvoker $invoker, DocumentManager $manager)
     {
-        $cmd = new CreateDocumentCommand(
+        // Create a command object with all needed data
+        $command = new CreateDocumentCommand(
             $manager,
-            $req->input('title'),
-            $req->input('content'),
-            (int) $req->user()->id
+            $request->input('title'),
+            $request->input('content'),
+            $request->input('author'),
+            'created',
+            false
         );
 
-        if (!$invoker->executeCommand($cmd)) {
-            return response()->json(['error' => 'Failed to create'], 422);
-        }
-        return response()->json(['message' => 'Created'], 201);
-    }
+        // Pass it to the invoker
+        $invoker->executeCommand($command);
 
-    public function update(Request $req, int $id, CommandInvoker $invoker, DocumentManager $manager)
-    {
-        $cmd = new UpdateDocumentCommand($manager, $id, $req->only(['title','content']));
-        return $invoker->executeCommand($cmd)
-            ? response()->json(['message' => 'Updated'])
-            : response()->json(['error' => 'Failed'], 422);
-    }
-
-    public function publish(int $id, CommandInvoker $invoker, DocumentManager $manager)
-    {
-        $cmd = new PublishDocumentCommand($manager, $id);
-        return $invoker->executeCommand($cmd)
-            ? response()->json(['message' => 'Published'])
-            : response()->json(['error' => 'Failed'], 422);
+        return response()->json(['status' => 'Document created']);
     }
 }

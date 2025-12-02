@@ -1,4 +1,6 @@
 <?php
+// Abstract command class implemented with common functionality
+//  including state backup and restorationa
 namespace App\CommandPattern;
 
 abstract class AbstractCommand implements CommandInterface

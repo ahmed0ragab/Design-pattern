@@ -1,8 +1,6 @@
 <?php
-/*
-requested in task as
-Base command interface created with execute, undo, and canUndo methods
-*/
+// Command Structure
+// Base command interface created with execute, undo, and canUndo methods
 
 
 namespace App\CommandPattern;
